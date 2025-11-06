@@ -1,0 +1,152 @@
+*{
+    padding:0;
+    margin: 0;
+  
+    color: aliceblue;
+    text-decoration-color: turquoise;
+    text-transform: capitalize;
+ 
+}
+
+
+div{
+    background-color: rgb(102, 102, 104);
+    height: 150px;
+   
+    display: block;
+}
+.boxone {
+    border-width: 5px;
+    border-color: rgb(251, 9, 9);
+    border-style: solid;
+
+
+    background-color: rgb(22, 22, 22);
+    font-size: larger;
+    justify-content: top ;
+    align-content: center;
+
+    text-decoration:none;
+    
+    height: 100px;
+    
+
+    position: fixed;
+    top:0px;
+
+
+    
+    transition:all 2s ease ease-in;
+}
+.boxone :hover{
+    transform: rotate(360deg);
+    
+    background-color: aqua;
+    font-size: large;
+}
+input{
+    width:auto;
+}
+body{
+    background-color: rgb(29, 167, 174);
+    background-image:url("");
+    background-repeat: no-repeat;
+    background-size:cover; 
+}
+a{
+    margin-right: 180px;
+    text-decoration: none;
+}
+input{
+    width:10%
+}
+
+
+
+#boxtwo{
+    height: 150px;
+    width: 250px;
+    background-color: red;
+   
+    border-width: 3px;
+    border-color: black;
+    border-style:solid;
+
+    position:absolute;
+    left:0px;
+    top:20%;
+
+    transform:rotate(18deg) ;
+
+    background-image: cover;
+    background-position: center;
+    
+
+}
+#boxtwo:hover{
+    background-color: chartreuse;
+    font-size: xx-large;
+    transition-property: all 2s linear infinite normal;
+    
+}
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+#loder{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 20px solid yellow;
+    border-top: 20px solid cyan;
+
+
+    background-image: url("https://lh4.googleusercontent.com/proxy/z60P3k-Bk28gqQN8tLL4pZ8BoT36e5gx0-ygcRK09udUcAuPiXiUlCyOq88XTx9DnU75JHSQKAePRFk5Xvm3sqYx8kV_hr1P3JZE9c7ceauREqlRsNNxUbHGCZ2oubzvxy92-7dnu5OmrDFiJbtsEUklJKjShcQ=w1200-h630-p-k-no-nu");
+    justify-content: center;
+    align-items: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    
+    animation-name:spinanimate;
+    animation-duration: 5000ms;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear; 
+
+
+    position:fixed;
+    right: 10px;
+    bottom :10px;
+}
+@keyframes spinanimate{
+    0%{
+        transform:rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+
+#loder:hover{
+    background-color: crimson;
+   background-image:url("");
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+
+
+    animation: spinanimate 1s linear 0s infinite normal ;
+}

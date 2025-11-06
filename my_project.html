@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Code Projects</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        .project {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        code {
+            font-family: "Courier New", Courier, monospace;
+        }
+        .instructions {
+            background-color: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        /* --- Tic-Tac-Toe Styles --- */
+        #game-container {
+            margin-top: 20px;
+        }
+        #board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            width: 310px;
+        }
+        .cell {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border: 2px solid #34495e;
+            font-size: 3em;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .cell:hover {
+            background-color: #ecf0f1;
+        }
+        #game-status {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 1.5em;
+        }
+        #restart-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #restart-button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Code Projects Dashboard</h1>
+
+    <p>This page provides instructions for running your terminal-based apps and includes a fully browser-based version of your Tic-Tac-Toe game.</p>
+
+    <h2>Section 1: Terminal-Based Applications</h2>
+    <p>These apps cannot run in the browser. You must run them from your computer's terminal (like Command Prompt, PowerShell, or Terminal).</p>
+
+    <div class="project">
+        <h3>1. Python Weather API</h3>
+        <p>This script fetches live weather data. It requires the <code>requests</code> library.</p>
+        
+        <div class="instructions">
+            <h4>How to Run:</h4>
+            <ol>
+                <li>Make sure you have Python installed.</li>
+                <li>Install the <code>requests</code> library. Open your terminal and run:
+                    <pre><code>pip install requests</code></pre>
+                </li>
+                <li>Save the code below as <code>weather_api.py</code>.</li>
+                <li>Run the script from your terminal:
+                    <pre><code>python weather_api.py</code></pre>
+                </li>
+            </ol>
+        </div>
+
+        <details>
+            <summary>Click to see <code>weather_api.py</code> code</summary>
+            <pre><code>
+import requests
+import sys
+
+def get_simple_weather(city):
+    """
+    Fetches weather data from wttr.in for a given city.
+    """
+    # The URL format for wttr.in, with 'j1' requesting JSON output
+    url = f"https://wttr.in/{city}?format=j1"
+    
+    try:
+        response = requests.get(url)
+        # Raise an exception for bad status codes (like 404 Not Found)
+        response.raise_for_status() 
+        
+        # Parse the JSON response into a Python dictionary
+        data = response.json()
+        
+        # --- Display Current Weather ---
+        print(f"Weather Report for: {data['nearest_area'][0]['areaName'][0]['value']}\n")
+        
+        current = data['current_condition'][0]
+        print("--- Current Conditions ---")
+        print(f"  Temperature: {current['temp_C']}°C")
+        print(f"  Feels Like:  {current['FeelsLikeC']}°C")
+        print(f"  Description: {current['weatherDesc'][0]['value']}")
+        print(f"  Wind:        {current['windspeedKmph']} Kmph")
+        print(f"  Humidity:    {current['humidity']}%\n")
+
+        # --- Display Today's Forecast ---
+        today = data['weather'][0]
+        print("--- Today's Forecast ---")
+        print(f"  Max Temp:    {today['maxtempC']}°C")
+        print(f"  Min Temp:    {today['mintempC']}°C")
+        print(f"  Avg Temp:    {today['avgtempC']}°C")
+        print(f"  Sunrise:     {today['astronomy'][0]['sunrise']}")
+        print(f"  Sunset:      {today['astronomy'][0]['sunset']}")
+
+    except requests.exceptions.HTTPError as http_err:
+        if response.status_code == 404:
+            print(f"Error: City '{city}' not found. Please check the spelling.")
+        else:
+            print(f"HTTP error occurred: {http_err}")
+    except requests.exceptions.ConnectionError as conn_err:
+        print(f"Error: Could not connect. Check your internet connection.")
+    except Exception as err:
+        print(f"An other error occurred: {err}")
+
+# --- Main part of the script ---
+if __name__ == "__main__":
+    # Get city name from user input
+    city_name = input("Enter city name: ")
+    
+    if not city_name:
+        print("City name cannot be empty.")
+    else:
+        get_simple_weather(city_name)
+            </code></pre>
+        </details>
+    </div>
+
+    <div class="project">
+        <h3>2. C Console Game</h3>
+        <p>This is a simple "find the target" game written in C. It must be compiled first.</p>
+        
+        <div class="instructions">
+            <h4>How to Run:</h4>
+            <ol>
+                <li>Make sure you have a C compiler (like <code>gcc</code>) installed.</li>
+                <li>Save the code below as <code>game.c</code>.</li>
+                <li>Open your terminal and navigate to where you saved the file.</li>
+                <li>Compile the code by running:
+                    <pre><code>gcc game.c -o game</code></pre>
+                </li>
+                <li>Run the compiled program:
+                    <pre><code>./game</code></pre>
+                    (On Windows, you might just type <code>game</code> or <code>game.exe</code>)
+                </li>
+            </ol>
+        </div>
+
+        <details>
+            <summary>Click to see <code>game.c</code> code</summary>
+            <pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 10
+
+/* Clear the screen - system dependent */
+void clear_screen() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+/* Print the grid */
+void print_grid(int player_x, int player_y, int target_x, int target_y) {
+    int x, y;
+    for (y = 0; y < SIZE; y++) {
+        for (x = 0; x < SIZE; x++) {
+            if (x == player_x && y == player_y) {
+                printf("P ");
+            } else if (x == target_x && y == target_y) {
+                printf("T ");
+            } else {
+                printf(". ");
+            }
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int player_x, player_y;
+    int target_x, target_y;
+    int c; /* use int to store getchar return value */
+    
+    player_x = 0;
+    player_y = 0;
+
+    srand((unsigned int)time(NULL));
+    target_x = rand() % SIZE;
+    target_y = rand() % SIZE;
+
+    while (1) {
+        clear_screen();
+        print_grid(player_x, player_y, target_x, target_y);
+
+        if (player_x == target_x && player_y == target_y) {
+            printf("You reached the target! Target moves to a new location.\n");
+            target_x = rand() % SIZE;
+            target_y = rand() % SIZE;
+        }
+
+        printf("Use WASD keys to move (w=up, s=down, a=left, d=right), q to quit: ");
+        c = getchar();
+
+        /* Clear input buffer */
+        while (getchar() != '\n');
+
+        if (c == 'q') {
+            printf("Game exited.\n");
+            break;
+        }
+
+        switch (c) {
+            case 'w':
+                if (player_y > 0) player_y--;
+                break;
+            case 's':
+                if (player_y < SIZE - 1) player_y++;
+                break;
+            case 'a':
+                if (player_x > 0) player_x--;
+                break;
+            case 'd':
+                if (player_x < SIZE - 1) player_x++;
+                break;
+            default:
+                printf("Invalid input!\n");
+                break;
+        }
+    }
+
+    return 0;
+}
+            </code></pre>
+        </details>
+    </div>
+
+
+    <h2>Section 2: Browser-Based Application (Rewritten)</h2>
+    <p>To run in a browser, the logic from your Python file must be rewritten in JavaScript. Here is a fully-functional version of your Tic-Tac-Toe game.</p>
+
+    <div class="project">
+        <h3>3. Tic-Tac-Toe (Browser Version)</h3>
+        <p>This game runs directly on this webpage. The logic from <code>tick_tack_too.py</code> has been ported to JavaScript.</p>
+        
+        <div id="game-container">
+            <div id="game-status">Player X's turn</div>
+            <div id="board">
+                <div class="cell" onclick="makeMove(0)"></div>
+                <div class="cell" onclick="makeMove(1)"></div>
+                <div class="cell" onclick="makeMove(2)"></div>
+                <div class="cell" onclick="makeMove(3)"></div>
+                <div class="cell" onclick="makeMove(4)"></div>
+                <div class="cell" onclick="makeMove(5)"></div>
+                <div class="cell" onclick="makeMove(6)"></div>
+                <div class="cell" onclick="makeMove(7)"></div>
+                <div class="cell" onclick="makeMove(8)"></div>
+            </div>
+            <button id="restart-button" onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        let board = [' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' '];
+        let currentPlayer = 'X';
+        let gameActive = true;
+
+        const statusDisplay = document.getElementById('game-status');
+        const cells = document.querySelectorAll('.cell');
+
+        const winConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6]  // Diagonals
+        ];
+
+        function makeMove(cellIndex) {
+            // Check if the cell is already taken or if the game is over
+            if (board[cellIndex] !== ' ' || !gameActive) {
+                return;
+            }
+
+            // Place the mark
+            board[cellIndex] = currentPlayer;
+            cells[cellIndex].textContent = currentPlayer;
+
+            // Check for win
+            if (checkWin(currentPlayer)) {
+                statusDisplay.textContent = `🎉 Player '${currentPlayer}' wins! 🎉`;
+                gameActive = false;
+                return;
+            }
+
+            // Check for draw
+            if (checkDraw()) {
+                statusDisplay.textContent = "It's a draw! 🤝";
+                gameActive = false;
+                return;
+            }
+
+            // Switch player
+            currentPlayer = (currentPlayer === 'X') ? 'O' : 'X';
+            statusDisplay.textContent = `Player ${currentPlayer}'s turn`;
+        }
+
+        function checkWin(player) {
+            for (const condition of winConditions) {
+                if (board[condition[0]] === player &&
+                    board[condition[1]] === player &&
+                    board[condition[2]] === player) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function checkDraw() {
+            // If there are no ' ' spaces left, it's a draw
+            return !board.includes(' ');
+        }
+
+        function resetGame() {
+            board = [' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' '];
+            currentPlayer = 'X';
+            gameActive = true;
+            statusDisplay.textContent = `Player ${currentPlayer}'s turn`;
+            cells.forEach(cell => {
+                cell.textContent = '';
+            });
+        }
+    </script>
+
+</body>
+</html>
